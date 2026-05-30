@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollos D' Sonia - Sistema Cloud</title>
+
+    <style>
+        *{
+            box-sizing:border-box;
+            margin:0;
+            padding:0;
+            font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+        }
+
+        body{
+            background-color:#f4f6f9;
+            padding:15px;
+            color:#333;
+        }
+
+        h1,h3{
+            text-align:center;
+            margin-bottom:15px;
+            color:#2c3e50;
+        }
+
+        h3{
+            text-align:left;
+            border-bottom:2px solid #e67e22;
+            padding-bottom:5px;
+            margin-top:20px;
+            color:#d35400;
+        }
+
+        .container{
+            max-width:550px;
+            margin:0 auto;
+            background:white;
+            padding:20px;
+            border-radius:12px;
+            box-shadow:0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-group{
+            margin-bottom:12px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+            font-size:14px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background-color:#e67e22;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            margin-top:5px;
+        }
+
+        button:hover{
+            background-color:#d35400;
+        }
+
+        .btn-add-carrito{
+            background-color:#f39c12;
+        }
+
+        .btn-add-carrito:hover{
+            background-color:#e67e22;
+        }
+
+        .btn-venta{
+            background-color:#2ecc71;
+        }
+
+        .btn-venta:hover{
+            background-color:#27ae60;
+        }
+
+        .btn-peligro{
+            background-color:#e74c3c;
+            margin-top:25px;
+        }
+
+        .btn-peligro:hover{
+            background-color:#c0392b;
+        }
+
+        .btn-logout{
+            background-color: #7f8c8d;
+            margin-top: 10px;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .btn-logout:hover{
+            background-color: #95a5a6;
+        }
+
+        .fila-seleccion{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:10px 0;
+            border-bottom:1px dashed #ddd;
+        }
+
+        .checkbox-zona{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            flex:1;
+        }
+
+        .checkbox-zona input[type="checkbox"]{
+            width:22px;
+            height:22px;
+            cursor:pointer;
+        }
+
+        .input-cantidad{
+            width:70px;
+            padding:6px;
+            text-align:center;
+            font-size:14px;
+        }
+
+        .producto-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:12px 10px;
+            border-bottom:1px solid #eee;
+            font-size:15px;
+        }
+
+        .producto-info{
+            display:flex;
+            flex-direction:column;
+            gap:4px;
+        }
+
+        .producto-acciones{
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .carrito-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:10px;
+            border-bottom:1px solid #eee;
+            font-size:15px;
+        }
+
+        .carrito-seccion{
+            background-color:#fcf8e3;
+            border:1px dashed #f39c12;
+            border-radius:8px;
+            padding:12px;
+            margin:15px 0;
+        }
+
+        .badge{
+            padding:4px 8px;
+            border-radius:4px;
+            font-weight:bold;
+            font-size:13px;
+            width:max-content;
+        }
+
+        .badge-ok{
+            background-color:#e8f8f5;
+            color:#2ecc71;
+        }
+
+        .badge-alert{
+            background-color:#fef9e7;
+            color:#f39c12;
+        }
+
+        .badge-empty{
+            background-color:#fce4d6;
+            color:#e74c3c;
+        }
+
+        .btn-mini{
+            color:white;
+            padding:4px 10px;
+            font-size:12px;
+            border-radius:4px;
+            width:auto;
+            margin:0;
+        }
+
+        .btn-eliminar{
+            background:#e74c3c;
+        }
+
+        .btn-editar-stock{
+            background:#f1c40f;
+            color:#333;
+        }
+
+        .btn-editar-stock:hover{
+            background:#d4ac0d;
+        }
+
+        .tarjeta-pedido{
+            background-color:#ebf5fb;
+            border-left:5px solid #3498db;
+            padding:12px;
+            border-radius:6px;
+            margin-bottom:10px;
+        }
+
+        .tarjeta-pedido-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            font-weight:bold;
+            color:#2c3e50;
+            margin-bottom:5px;
+            font-size:16px;
+        }
+
+        .btn-entregar{
+            background-color:#2ecc71;
+            padding:6px 12px;
+            font-size:14px;
+            width:auto;
+            margin:0;
+        }
+
+        .btn-whatsapp{
+            background-color:#25D366;
+            padding:6px 12px;
+            font-size:14px;
+            width:auto;
+            margin:0;
+        }
+
+        .acciones-pedido{
+            display:flex;
+            gap:6px;
+            flex-wrap:wrap;
+        }
+
+        .cuentas-box{
+            background:#f8f9fa;
+            border:1px solid #ddd;
+            border-radius:10px;
+            padding:15px;
+            margin-top:10px;
+        }
+
+        .cuentas-item{
+            margin-bottom:10px;
+            font-size:15px;
+        }
+
+        /* Vistas de Login y App */
+        #authContainer {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #appContainer {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="authContainer">
+    <h1>🍗 Pollos D' Sonia</h1>
+    <h2 style="text-align: center; margin-bottom: 20px; font-size: 18px; color: #555;">Iniciar Sesión</h2>
+    <div class="form-group">
+        <label for="loginEmail">Correo Electrónico:</label>
+        <input type="email" id="loginEmail" placeholder="ejemplo@correo.com">
+    </div>
+    <div class="form-group">
+        <label for="loginPassword">Contraseña:</label>
+        <input type="password" id="loginPassword" placeholder="******">
+    </div>
+    <button onclick="login()">Ingresar al Sistema</button>
+</div>
+
+<div id="appContainer" class="container">
+
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>🍗 Pollos D' Sonia</h1>
+        <button class="btn-mini btn-logout" onclick="logout()">Cerrar Sesión</button>
+    </div>
+
+    <h3>Añadir presa</h3>
+    <div class="form-group">
+        <label for="nombreProd">Nombre de la presa:</label>
+        <input type="text" id="nombreProd" placeholder="Ej. Pecho, Pierna, Ala...">
+    </div>
+    <div class="form-group">
+        <label for="cantProd">Cantidad a ingresar:</label>
+        <input type="number" id="cantProd" min="0" placeholder="Ej. 25">
+    </div>
+    <button onclick="agregarProducto()">Guardar en Inventario</button>
+
+    <h3>🛒 Armar Pedido</h3>
+    <div class="form-group">
+        <label for="nombreCliente">Nombre del Cliente / Mesa:</label>
+        <input type="text" id="nombreCliente" placeholder="Ej. Juan Pérez">
+    </div>
+    <div class="form-group">
+        <label for="telefonoCliente">Número de Teléfono (Opcional):</label>
+        <input type="tel" id="telefonoCliente" placeholder="Ej. 987654321">
+    </div>
+
+    <div style="background:#f9f9f9; padding:12px; border-radius:8px; border:1px solid #ddd;">
+        <label style="margin-bottom:8px; color:#555;">Marca las presas que quiere:</label>
+        <div id="zonaCheckboxes" style="max-height:200px; overflow-y:auto; margin-bottom:10px; padding-right:5px;"></div>
+        <button class="btn-add-carrito" onclick="agregarMarcadosAlCarrito()">+ Añadir al Pedido</button>
+    </div>
+
+    <div id="seccionCarrito" class="carrito-seccion" style="display:none;">
+        <h4>Artículos en preparación:</h4>
+        <div id="listaCarrito"></div>
+        <button class="btn-venta" style="margin-top:10px;" onclick="procesarPedidoCompleto()">Confirmar y Descontar</button>
+    </div>
+
+    <h3>📋 Pedidos por Entregar</h3>
+    <div id="seccionPedidosPendientes" style="margin-top:10px;"></div>
+
+    <h3>✅ Pedidos Entregados</h3>
+    <div id="seccionPedidosEntregados" style="margin-top:10px;"></div>
+
+    <h3>💰 Cuentas del Día</h3>
+    <div class="cuentas-box">
+        <div class="cuentas-item">
+            🍗 <strong>Piezas vendidas:</strong> <span id="totalPiezasVendidas">0</span>
+        </div>
+        <div class="cuentas-item">
+            💵 <strong>Ganancia del día:</strong> S/ <span id="gananciaTotal">0</span>
+        </div>
+        <div class="cuentas-item">
+            📱 <strong>Total Yape:</strong> S/ <span id="totalYape">0</span>
+        </div>
+        <div class="cuentas-item">
+            💰 <strong>Total Efectivo:</strong> S/ <span id="totalEfectivo">0</span>
+        </div>
+    </div>
+
+    <h3>🗂️ Estado del Inventario</h3>
+    <div id="listaInventario"></div>
+
+    <button class="btn-peligro" onclick="eliminarTodoElStock()">🚨 Borrar TODO el Inventario y Datos</button>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyBm2ITmOtXR-buclfXIbZtoF7uBlkjof50",
+  authDomain: "polleria-2aa45.firebaseapp.com",
+  projectId: "polleria-2aa45",
+  storageBucket: "polleria-2aa45.firebasestorage.app",
+  messagingSenderId: "479768329924",
+  appId: "1:479768329924:web:f108c611099481e7e25391",
+  measurementId: "G-GVYRWD8SN9"
+};
+
+    // Inicializar Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Variables Globales de la App
+    let inventario = {};
+    let pedidosPendientes = [];
+    let pedidosEntregados = [];
+    let carritoActual = [];
+
+    // --- AUTENTICACIÓN ---
+    window.login = function() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPassword').value;
+
+        if(!email || !pass) {
+            alert("Por favor completa los campos.");
+            return;
+        }
+
+        signInWithEmailAndPassword(auth, email, pass)
+            .catch(error => {
+                alert("Error de ingreso: " + error.message);
+            });
+    }
+
+    window.logout = function() {
+        signOut(auth);
+    }
+
+    // Monitorear el estado del usuario (Si está logueado o no)
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            conectarBaseDeDatos();
+        } else {
+            document.getElementById('authContainer').style.display = 'block';
+            document.getElementById('appContainer').style.display = 'none';
+            // Limpiar inputs al salir
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+    });
+
+
+    // --- BASE DE DATOS EN TIEMPO REAL ---
+    function conectarBaseDeDatos() {
+        // Escucha cambios en tiempo real del documento "sistema" en la colección "pollosSonia"
+        onSnapshot(doc(db, "pollosSonia", "datos"), (docSnap) => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                inventario = data.inventario || {};
+                pedidosPendientes = data.pedidosPendientes || [];
+                pedidosEntregados = data.pedidosEntregados || [];
+            } else {
+                // Si la base de datos está vacía por primera vez
+                inventario = {};
+                pedidosPendientes = [];
+                pedidosEntregados = [];
+            }
+            actualizarInterfaz();
+        });
+    }
+
+    async function guardarDatosCloud() {
+        try {
+            await setDoc(doc(db, "pollosSonia", "datos"), {
+                inventario: inventario,
+                pedidosPendientes: pedidosPendientes,
+                pedidosEntregados: pedidosEntregados
+            });
+        } catch (e) {
+            console.error("Error guardando en la nube: ", e);
+            alert("Error de conexión al guardar los datos.");
+        }
+    }
+
+
+    // --- LÓGICA DE NEGOCIO (IGUAL A TU DISEÑO ORIGINAL) ---
+
+    window.agregarProducto = function() {
+        const nombre = document.getElementById('nombreProd').value.trim();
+        const cantidad = parseInt(document.getElementById('cantProd').value);
+
+        if(!nombre || isNaN(cantidad) || cantidad < 0){
+            alert("⚠️ Escribe un nombre y cantidad válida.");
+            return;
+        }
+
+        inventario[nombre] = (inventario[nombre] || 0) + cantidad;
+        document.getElementById('nombreProd').value = '';
+        document.getElementById('cantProd').value = '';
+
+        guardarDatosCloud();
+        alert(`✅ ${nombre} guardado.`);
+    }
+
+    window.modificarStockIndividual = function(nombreProducto){
+        let stockActual = inventario[nombreProducto];
+        let nuevaCantidadStr = prompt(`Modificar stock de "${nombreProducto}"`, stockActual);
+        if(nuevaCantidadStr === null) return;
+
+        let nuevaCantidad = parseInt(nuevaCantidadStr);
+        if(isNaN(nuevaCantidad) || nuevaCantidad < 0){
+            alert("⚠️ Cantidad inválida.");
+            return;
+        }
+
+        inventario[nombreProducto] = nuevaCantidad;
+        guardarDatosCloud();
+    }
+
+    window.eliminarTodoElStock = function(){
+        let confirmar = confirm("⚠️ ¿Seguro que deseas borrar TODO en la nube?");
+        if(confirmar){
+            inventario = {};
+            pedidosPendientes = [];
+            pedidosEntregados = [];
+            carritoActual = [];
+            document.getElementById('nombreCliente').value = '';
+            document.getElementById('telefonoCliente').value = '';
+            guardarDatosCloud();
+            alert("🗑️ Datos eliminados de la nube.");
+        }
+    }
+
+    window.agregarMarcadosAlCarrito = function(){
+        const contenedores = document.querySelectorAll('.fila-seleccion');
+        let algoAgregado = false;
+
+        contenedores.forEach(fila => {
+            const checkbox = fila.querySelector('.chk-producto');
+            const inputCant = fila.querySelector('.input-cantidad');
+
+            if(checkbox && checkbox.checked){
+                const nombreProd = checkbox.value;
+                const cantidadPedida = parseInt(inputCant.value);
+                const stockDisponible = inventario[nombreProd];
+
+                if(isNaN(cantidadPedida) || cantidadPedida <= 0){
+                    alert(`⚠️ Cantidad inválida para ${nombreProd}`);
+                    return;
+                }
+
+                let yaEnCarrito = carritoActual.find(item => item.producto === nombreProd);
+                let cantidadTotal = yaEnCarrito ? yaEnCarrito.cantidad + cantidadPedida : cantidadPedida;
+
+                if(stockDisponible === 0){
+                    alert(`❌ ${nombreProd} agotado.`);
+                    return;
+                }
+
+                if(cantidadTotal > stockDisponible){
+                    alert(`⚠️ Solo quedan ${stockDisponible}`);
+                    return;
+                }
+
+                if(yaEnCarrito){
+                    yaEnCarrito.cantidad = cantidadTotal;
+                }else{
+                    carritoActual.push({
+                        producto:nombreProd,
+                        cantidad:cantidadPedida
+                    });
+                }
+                algoAgregado = true;
+                checkbox.checked = false;
+                inputCant.value = '1';
+            }
+        });
+
+        if(!algoAgregado){
+            alert("⚠️ No seleccionaste productos.");
+        }
+        actualizarInterfaz();
+    }
+
+    window.eliminarDelCarrito = function(index){
+        carritoActual.splice(index,1);
+        actualizarInterfaz();
+    }
+
+    window.procesarPedidoCompleto = function(){
+        const cliente = document.getElementById('nombreCliente').value.trim();
+        if(!cliente){
+            alert("⚠️ Escribe el cliente.");
+            return;
+        }
+        if(carritoActual.length === 0){
+            alert("⚠️ Pedido vacío.");
+            return;
+        }
+
+        for(let item of carritoActual){
+            if(inventario[item.producto] < item.cantidad){
+                alert(`❌ No alcanza ${item.producto}`);
+                return;
+            }
+        }
+
+        carritoActual.forEach(item => {
+            inventario[item.producto] -= item.cantidad;
+        });
+
+        const telefono = document.getElementById('telefonoCliente').value.trim();
+        pedidosPendientes.push({
+            id:Date.now(),
+            cliente:cliente,
+            telefono:telefono,
+            items:[...carritoActual]
+        });
+
+        carritoActual = [];
+        document.getElementById('nombreCliente').value = '';
+        document.getElementById('telefonoCliente').value = '';
+
+        guardarDatosCloud();
+        alert("✅ Pedido registrado.");
+    }
+
+    window.entregarPedido = function(idPedido){
+        const pedido = pedidosPendientes.find(p => p.id === idPedido);
+        if(!pedido) return;
+
+        let metodoPago = prompt(`💳 Método de pago\n\n1 = Efectivo\n2 = Yape\n3 = Mixto\n\nEscribe 1, 2 o 3`);
+        let pago = { tipo:'', efectivo:0, yape:0 };
+
+        const totalPiezas = pedido.items.reduce((acc,item) => acc + item.cantidad, 0);
+        const totalPedido = totalPiezas * 12;
+
+        if(metodoPago === '1'){
+            pago.tipo = 'Efectivo';
+            pago.efectivo = totalPedido;
+        }
+        else if(metodoPago === '2'){
+            pago.tipo = 'Yape';
+            pago.yape = totalPedido;
+        }
+        else if(metodoPago === '3'){
+            let montoYape = parseFloat(prompt(`Monto pagado por Yape (Total S/${totalPedido})`));
+            if(isNaN(montoYape) || montoYape < 0 || montoYape > totalPedido){
+                alert("⚠️ Monto inválido.");
+                return;
+            }
+            pago.tipo = 'Mixto';
+            pago.yape = montoYape;
+            pago.efectivo = totalPedido - montoYape;
+        }
+        else{
+            alert("⚠️ Opción inválida.");
+            return;
+        }
+
+        pedido.total = totalPedido;
+        pedido.pago = pago;
+        pedido.fechaEntrega = new Date().toLocaleString();
+
+        pedidosEntregados.push(pedido);
+        pedidosPendientes = pedidosPendientes.filter(p => p.id !== idPedido);
+
+        guardarDatosCloud();
+        alert("✅ Pedido entregado.");
+    }
+
+    window.enviarWhatsApp = function(nombre, telefono, productos){
+        if(!telefono){
+            alert("⚠️ No hay número registrado.");
+            return;
+        }
+        let detallePedido = productos.map(p => `• ${p.cantidad}x ${p.producto}`).join('%0A');
+        let mensaje = `¡Hola ${nombre}! Te saludamos de Pollos D' Sonia 🍗.%0A`;
+        mensaje += `Tu pedido ya está listo:%0A${detallePedido}%0A%0A`;
+        mensaje += `¡Muchas gracias por tu preferencia!`;
+
+        let telefonoLimpio = telefono.replace(/[^0-9]/g,'');
+        let url = `https://wa.me/51${telefonoLimpio}?text=${mensaje}`;
+        window.open(url,'_blank');
+    }
+
+
+    // --- RENDERIZADO DE INTERFAZ ---
+    function actualizarInterfaz(){
+        const listaHTML = document.getElementById('listaInventario');
+        const zonaCheckboxes = document.getElementById('zonaCheckboxes');
+        const listaCarritoHTML = document.getElementById('listaCarrito');
+        const seccionCarrito = document.getElementById('seccionCarrito');
+        const seccionPendientes = document.getElementById('seccionPedidosPendientes');
+        const seccionEntregados = document.getElementById('seccionPedidosEntregados');
+
+        listaHTML.innerHTML = '';
+        zonaCheckboxes.innerHTML = '';
+        seccionPendientes.innerHTML = '';
+        seccionEntregados.innerHTML = '';
+
+        const productos = Object.keys(inventario).sort();
+
+        if(productos.length === 0){
+            listaHTML.innerHTML = `<p style="text-align:center; color:#888; padding:10px;">Inventario vacío.</p>`;
+        }
+
+        productos.forEach(prod => {
+            const stock = inventario[prod];
+            let claseBadge = 'badge-ok';
+            let textoBadge = `${stock} disp.`;
+
+            if(stock === 0){
+                claseBadge = 'badge-empty';
+                textoBadge = 'AGOTADO';
+            } else if(stock <= 5){
+                claseBadge = 'badge-alert';
+                textoBadge = `${stock} ¡Pocas!`;
+            }
+
+            listaHTML.innerHTML += `
+                <div class="producto-item">
+                    <div class="producto-info">
+                        <strong>${prod}</strong>
+                        <span class="badge ${claseBadge}">${textoBadge}</span>
+                    </div>
+                    <div class="producto-acciones">
+                        <button class="btn-mini btn-editar-stock" onclick="modificarStockIndividual('${prod}')">✏️ Editar</button>
+                    </div>
+                </div>
+            `;
+
+            const estaAgotado = stock === 0 ? 'disabled' : '';
+            zonaCheckboxes.innerHTML += `
+                <div class="fila-seleccion" style="${stock === 0 ? 'opacity:0.5;' : ''}">
+                    <label class="checkbox-zona">
+                        <input type="checkbox" class="chk-producto" value="${prod}" ${estaAgotado}>
+                        <span>${prod} <small style="color:#777;">(S: ${stock})</small></span>
+                    </label>
+                    <input type="number" class="input-cantidad" min="1" value="1" ${estaAgotado}>
+                </div>
+            `;
+        });
+
+        if(carritoActual.length > 0){
+            seccionCarrito.style.display = 'block';
+            listaCarritoHTML.innerHTML = '';
+            carritoActual.forEach((item,index) => {
+                listaCarritoHTML.innerHTML += `
+                    <div class="carrito-item">
+                        <span>• ${item.cantidad}x <b>${item.producto}</b></span>
+                        <button class="btn-mini btn-eliminar" onclick="eliminarDelCarrito(${index})">Quitar</button>
+                    </div>
+                `;
+            });
+        }else{
+            seccionCarrito.style.display = 'none';
+        }
+
+        if(pedidosPendientes.length === 0){
+            seccionPendientes.innerHTML = `<p style="color:#777; font-style:italic; text-align:center; padding:10px;">🎉 ¡No hay pedidos pendientes!</p>`;
+        } else {
+            pedidosPendientes.forEach(p => {
+                let detallesProductos = p.items.map(i => `${i.cantidad}x ${i.producto}`).join(', ');
+                let stringCliente = JSON.stringify(p.cliente);
+                let stringTelefono = JSON.stringify(p.telefono);
+                let stringItems = JSON.stringify(p.items);
+
+                seccionPendientes.innerHTML += `
+                    <div class="tarjeta-pedido">
+                        <div class="tarjeta-pedido-header">
+                            <span>👤 ${p.cliente}</span>
+                            <div class="acciones-pedido">
+                                ${p.telefono ? `<button class="btn-whatsapp" onclick='enviarWhatsApp(${stringCliente},${stringTelefono},${stringItems})'>📱 WhatsApp</button>` : ''}
+                                <button class="btn-entregar" onclick="entregarPedido(${p.id})">✓ Entregar</button>
+                            </div>
+                        </div>
+                        <div style="font-size:14px; color:#555;"><b>Lleva:</b> ${detallesProductos}</div>
+                        ${p.telefono ? `<div style="margin-top:5px; font-size:13px; color:#666;"><b>📞 Tel:</b> ${p.telefono}</div>` : ''}
+                    </div>
+                `;
+            });
+        }
+
+        if(pedidosEntregados.length === 0){
+            seccionEntregados.innerHTML = `<p style="color:#777; font-style:italic; text-align:center; padding:10px;">No hay pedidos entregados.</p>`;
+        } else {
+            pedidosEntregados.slice().reverse().forEach(p => {
+                let detallesProductos = p.items.map(i => `${i.cantidad}x ${i.producto}`).join(', ');
+                seccionEntregados.innerHTML += `
+                    <div class="tarjeta-pedido" style="background:#f0fff4; border-left:5px solid #2ecc71;">
+                        <div class="tarjeta-pedido-header"><span>✅ ${p.cliente}</span></div>
+                        <div style="margin-top:5px;"><b>Pedido:</b> ${detallesProductos}</div>
+                        <div style="margin-top:5px;"><b>Total:</b> S/${p.total}</div>
+                        <div style="margin-top:5px;"><b>Pago:</b> ${p.pago.tipo}</div>
+                        <div style="margin-top:5px;">💰 Efectivo: S/${p.pago.efectivo}</div>
+                        <div style="margin-top:5px;">📱 Yape: S/${p.pago.yape}</div>
+                        <div style="margin-top:8px; font-size:12px; color:#777;">🕒 ${p.fechaEntrega}</div>
+                    </div>
+                `;
+            });
+        }
+
+        let totalPiezas = 0, totalGanancia = 0, totalYape = 0, totalEfectivo = 0;
+        pedidosEntregados.forEach(pedido => {
+            pedido.items.forEach(item => { totalPiezas += item.cantidad; });
+            totalGanancia += pedido.total;
+            totalYape += pedido.pago.yape;
+            totalEfectivo += pedido.pago.efectivo;
+        });
+
+        document.getElementById('totalPiezasVendidas').innerText = totalPiezas;
+        document.getElementById('gananciaTotal').innerText = totalGanancia.toFixed(2);
+        document.getElementById('totalYape').innerText = totalYape.toFixed(2);
+        document.getElementById('totalEfectivo').innerText = totalEfectivo.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
